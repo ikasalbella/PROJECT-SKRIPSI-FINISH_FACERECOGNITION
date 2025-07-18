@@ -59,9 +59,6 @@ if (isset($_SESSION['akses_level'])) {
             $row = mysqli_fetch_assoc($result);
             $row2 = mysqli_fetch_assoc($result2);
 
-            print_r($row2);
-            die();
-
             // cek di db user
             if (mysqli_num_rows($result) > 0) {
               $_SESSION['username'] = $user;
@@ -76,7 +73,7 @@ if (isset($_SESSION['akses_level'])) {
             } elseif (mysqli_num_rows($result2) > 0) {
               $_SESSION['username'] = $user;
               $_SESSION['id_user'] = $row2['id_karyawan'];
-              $_SESSION['nama'] = $row2['name'];
+              $_SESSION['nama'] = $row2['nama'];
               $_SESSION['akses_level'] = 'karyawan';
               $_SESSION['pesan'] = 'Wellcome ' . $row2['name'] . ' !';
               // Redirect user to login.php

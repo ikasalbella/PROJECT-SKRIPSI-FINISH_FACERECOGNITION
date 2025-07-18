@@ -29,14 +29,18 @@ ob_end_flush();
                     <?php echo date('Y-m-d H:i') ?>
 
                 </div>
-                <div><b>Current Date</b></div>
+                <div>
+                    <a href="presensi.php" class="btn btn-primary"><i class="fa fa-edit"></i> Absen Sekarang</a>
+
+                </div>
 
             </div>
         </div>
     </div>
+
 </div>
 
 <?php
-require __DIR__ . '../include/footer.php';
+require __DIR__ . '../../include/footer.php';
 
 ?>
