@@ -1,0 +1,24 @@
+.jumbotron {
+  background-color: #7e0048;
+  padding-top: 5rem;
+}
+
+.navbar-color {
+  background-color: #7e0048;
+}
+
+.btn-npu {
+  background-color: #7e0048;
+  border-color: #7e0048;
+}
+
+.card .card-badge {
+  position:absolute;
+  top:-10px;
+  left:-20px;
+  padding:5px;
+  background:#7e0048;
+  color:white;
+  font-size: 40px;
+  /* transform:rotate(-20deg); */
+}

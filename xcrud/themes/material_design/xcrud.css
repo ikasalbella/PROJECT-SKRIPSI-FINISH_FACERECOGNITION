@@ -1,0 +1,49 @@
+/* Material Design theme for xCRUD */
+
+.mdc-button {
+    font-family: Roboto, sans-serif;
+}
+
+.mdc-text-field {
+    width: 100%;
+}
+
+.mdc-card__media {
+    /* Add styles for image thumbnails */
+}
+
+.mdc-select {
+    width: 100%;
+}
+
+.mdc-checkbox,
+.mdc-radio {
+    display: inline-block;
+}
+
+.mdc-tab-bar {
+    display: flex;
+    justify-content: space-around;
+}
+
+.mdc-tab {
+    text-align: center;
+}
+
+.mdc-pagination {
+    display: flex;
+    list-style-type: none;
+}
+
+.mdc-pagination__item {
+    margin: 0 2px;
+}
+
+.mdc-pagination__link {
+    text-decoration: none;
+}
+
+/* Additional custom styles for xCRUD elements */
+.xcrud-top-actions .mdc-button {
+    margin: 0 5px;
+}
