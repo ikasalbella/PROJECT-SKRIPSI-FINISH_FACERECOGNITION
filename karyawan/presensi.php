@@ -16,7 +16,7 @@ ob_end_flush();
 <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
 
 <?php
-$karyawan = mysqli_fetch_assoc(mysqli_query($conn, "SELECT * FROM karyawan"));
+$karyawan = mysqli_fetch_assoc(mysqli_query($conn, "SELECT * FROM karyawan WHERE id_karyawan = '$id_user' "));
 
 ?>
 

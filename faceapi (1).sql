@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Waktu pembuatan: 18 Jul 2025 pada 16.11
+-- Waktu pembuatan: 18 Jul 2025 pada 17.01
 -- Versi server: 8.0.30
 -- Versi PHP: 8.2.22
 
@@ -30,16 +30,24 @@ SET time_zone = "+00:00";
 CREATE TABLE `absensi` (
   `id_absensi` int NOT NULL,
   `id_karyawan` int NOT NULL,
-  `taggal_absensi` datetime NOT NULL,
-  `tipe_absensi` enum('Masuk','Pulang') NOT NULL
+  `tanggal_absensi` datetime NOT NULL,
+  `tipe_absensi` enum('Masuk','Pulang') CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data untuk tabel `absensi`
 --
 
-INSERT INTO `absensi` (`id_absensi`, `id_karyawan`, `taggal_absensi`, `tipe_absensi`) VALUES
-(1, 1, '2025-07-18 15:41:08', 'Masuk');
+INSERT INTO `absensi` (`id_absensi`, `id_karyawan`, `tanggal_absensi`, `tipe_absensi`) VALUES
+(2, 1, '2025-07-18 16:55:12', 'Masuk'),
+(3, 1, '2025-07-18 16:55:12', 'Masuk'),
+(4, 1, '2025-07-18 16:55:38', 'Masuk'),
+(5, 1, '2025-07-18 16:56:23', 'Masuk'),
+(6, 1, '2025-07-18 16:58:24', 'Masuk'),
+(7, 1, '2025-07-18 16:58:35', 'Pulang'),
+(8, 1, '2025-07-18 16:58:48', 'Masuk'),
+(9, 1, '2025-07-18 16:59:55', 'Masuk'),
+(10, 2, '2025-07-18 17:01:29', 'Masuk');
 
 -- --------------------------------------------------------
 
@@ -49,14 +57,14 @@ INSERT INTO `absensi` (`id_absensi`, `id_karyawan`, `taggal_absensi`, `tipe_abse
 
 CREATE TABLE `karyawan` (
   `id_karyawan` int NOT NULL,
-  `foto` text NOT NULL,
-  `nama` varchar(255) NOT NULL,
-  `email` varchar(255) NOT NULL,
-  `hp` varchar(255) NOT NULL,
-  `alamat` text,
-  `temapat_lahir` varchar(255) DEFAULT NULL,
+  `foto` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `nama` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `email` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `hp` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `alamat` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
+  `temapat_lahir` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
   `tanggal_lahir` date DEFAULT NULL,
-  `password` varchar(255) NOT NULL,
+  `password` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
   `id_shift` int NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
@@ -65,8 +73,8 @@ CREATE TABLE `karyawan` (
 --
 
 INSERT INTO `karyawan` (`id_karyawan`, `foto`, `nama`, `email`, `hp`, `alamat`, `temapat_lahir`, `tanggal_lahir`, `password`, `id_shift`) VALUES
-(1, 'awi45ob7lwgko40wso.jpg', 'Ikhsan', 'ikhsan.thohir@gmail.com', '0823123123123', NULL, NULL, '2025-07-18', '123', 1),
-(2, 'f52cmpgqso8os8c0ko.jpg', 'Ika', 'ika@gmail.com', '8123091023', NULL, NULL, NULL, '123', 2);
+(1, 'xzq5gztchj4wo4ssk.jpg', 'Ikhsan', 'ikhsan.thohir@gmail.com', '0823123123123', NULL, NULL, '2025-07-18', '123', 1),
+(2, 'hs7cxelwpeogo44w0c.jpg', 'Ika', 'ika@gmail.com', '8123091023', NULL, NULL, NULL, '123', 2);
 
 -- --------------------------------------------------------
 
@@ -181,7 +189,7 @@ ALTER TABLE `user`
 -- AUTO_INCREMENT untuk tabel `absensi`
 --
 ALTER TABLE `absensi`
-  MODIFY `id_absensi` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id_absensi` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT untuk tabel `karyawan`
