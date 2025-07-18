@@ -4,9 +4,9 @@ ob_start();
 require __DIR__ . '../../include/header.php';
 $id_user = $_SESSION['id_user'];
 // cek akses level
-if (!in_array($_SESSION['akses_level'], ['karyawan'])) {
-    header('Location:../login.php');
-    exit();
+if ($_SESSION['akses_level'] !== 'karyawan') {
+    header("Location: index.php");
+    exit;
 }
 
 // Output the buffered content

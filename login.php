@@ -56,10 +56,11 @@ if (isset($_SESSION['akses_level'])) {
             mysqli_stmt_execute($stmt2);
             $result2 = mysqli_stmt_get_result($stmt2);
 
-
-
             $row = mysqli_fetch_assoc($result);
             $row2 = mysqli_fetch_assoc($result2);
+
+            print_r($row2);
+            die();
 
             // cek di db user
             if (mysqli_num_rows($result) > 0) {
@@ -102,13 +103,7 @@ if (isset($_SESSION['akses_level'])) {
               Login</button>
           </div>
           <hr class="mt-4">
-          <a href="/" class="btn btn-outline-danger btn-sm">
-            <i class="fa fa-arrow-left"></i> Back to home
-          </a>
 
-          <a href="reset_password.php" class="btn btn-outline-info btn-sm">
-            <i class="fa fa-sign-in"></i> Forgot Password? Click Here
-          </a>
         </form>
       </div>
     </div>
