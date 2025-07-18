@@ -30,7 +30,8 @@ ob_end_flush();
 
                 </div>
                 <div>
-                    <a href="presensi.php" class="btn btn-primary"><i class="fa fa-edit"></i> Absen Sekarang</a>
+                    <a href="presensi.php?tipe_absensi=Masuk" class="btn btn-primary mb-2"><i class="fa fa-edit"></i> Absen Masuk</a>
+                    <a href="presensi.php?tipe_absensi=Pulang" class="btn btn-info"><i class="fa fa-edit"></i> Absen Pulang</a>
 
                 </div>
 
