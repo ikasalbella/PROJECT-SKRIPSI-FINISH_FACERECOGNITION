@@ -7,7 +7,9 @@ ini_set('display_errors', 'On'); // error showing (debug)
 
 // direct access to DB driver and config
 define('XCRUD_PATH', str_replace('\\', '/', dirname(__file__))); // str_replace - windows trick
-require (XCRUD_PATH . '/xcrud_config.php'); // configuration
+require_once('xcrud/xcrud_config.php');
+
+ // configuration
 require (XCRUD_PATH . '/xcrud_db.php'); // database class
 mb_internal_encoding(Xcrud_config::$mbencoding); // sets multibyte encoding globaly
 date_default_timezone_set(@date_default_timezone_get()); // xcrud code not depends on timezone, but this can fix some warnings
@@ -17,7 +19,9 @@ date_default_timezone_set('Africa/Nairobi');
     set_magic_quotes_runtime(0);
 }*/
 
-class Xcrud
+
+if (!class_exists('NamaClass')) {
+    class Xcrud
 {
     private $demo_mode = false;
     private $is_log = false;
@@ -5173,171 +5177,175 @@ class Xcrud
             }
 
             // resorting
-            if ($fields_object && (!isset($this->reverse_fields[$mode]) || !$this->reverse_fields[$mode]))
+            $fields_object = isset($fields_object) && is_array($fields_object) ? $fields_object : [];
+$fields = isset($fields) && is_array($fields) ? $fields : [];
+
+if ($fields_object && (!isset($this->reverse_fields[$mode]) || !$this->reverse_fields[$mode]))
+{
+    $fields = array_merge($fields_object, $fields);
+    if ($mode == 'list')
+    {
+        $this->columns = $fields;
+    }
+    else
+    {
+        $this->fields = $fields;
+    }
+}
+else
+{
+    if ($mode !== 'view' && $mode != 'list')
+    {
+        $fields = array_merge($fields, $this->custom_fields);
+    }
+
+    $fk_before = array();
+    if ($this->fk_relation)
+    {
+        foreach ($this->fk_relation as $fk)
+        {
+            $fk_before[$fk['alias']] = $fk['before'];
+        }
+    }
+
+    if ($mode == 'list')
+    {
+        $subselect_before = $this->subselect_before;
+
+        foreach ($fields as $field_index => $field)
+        {
+            // subselect
+            if ($name = array_search($field_index, $subselect_before))
             {
-                $fields = array_merge($fields_object, $fields);
-                if ($mode == 'list')
+                if (!isset($fields_object[$name]))
                 {
-                    $this->columns = $fields;
+                    $fdata = $this->_parse_field_names($name, 'set_field_types');
+                    $this->columns[$name] = reset($fdata);
                 }
-                else
-                {
-                    $this->fields = $fields;
-                }
+                unset($subselect_before[$name]);
             }
-            else
+            if ($name = array_search($field_index, $fk_before))
             {
-                if ($mode !== 'view' && $mode != 'list')
+                if (!isset($fields_object[$name]))
                 {
-                    $fields = array_merge($fields, $this->custom_fields);
+                    $fdata = $this->_parse_field_names($name, 'set_field_types');
+                    $this->columns[$name] = reset($fdata);
                 }
-
-                $fk_before = array();
-                if ($this->fk_relation)
-                {
-                    foreach ($this->fk_relation as $fk)
-                    {
-                        $fk_before[$fk['alias']] = $fk['before'];
-                    }
-                }
-
-                if ($mode == 'list')
-                {
-                    $subselect_before = $this->subselect_before;
-
-                    foreach ($fields as $field_index => $field)
-                    {
-                        // subselect
-                        if ($name = array_search($field_index, $subselect_before))
-                        {
-                            if (!isset($fields_object[$name]))
-                            {
-                                $fdata = $this->_parse_field_names($name, 'set_field_types');
-                                $this->columns[$name] = reset($fdata);
-                            }
-                            unset($subselect_before[$name]);
-                        }
-                        if ($name = array_search($field_index, $fk_before))
-                        {
-                            if (!isset($fields_object[$name]))
-                            {
-                                $fdata = $this->_parse_field_names($name, 'set_field_types');
-                                $this->columns[$name] = reset($fdata);
-                            }
-                            unset($fk_before[$name]);
-                        }
-                        $this->columns[$field_index] = $field;
-                    }
-                    if (count($subselect_before))
-                    {
-                        foreach ($subselect_before as $name => $before)
-                        {
-                            if (!isset($fields_object[$name]))
-                            {
-                                $fdata = $this->_parse_field_names($name, 'set_field_types');
-                                $this->columns[$name] = reset($fdata);
-                            }
-                            unset($subselect_before[$name]);
-                        }
-                    }
-                    if (count($fk_before))
-                    {
-                        foreach ($fk_before as $name => $before)
-                        {
-                            if (!isset($fields_object[$name]))
-                            {
-                                $fdata = $this->_parse_field_names($name, 'set_field_types');
-                                $this->columns[$name] = reset($fdata);
-                            }
-                            unset($fk_before[$name]);
-                        }
-                    }
-                }
-                elseif ($mode != 'create')
-                {
-                    $subselect_before = $this->subselect_before;
-                    foreach ($fields as $field_index => $field)
-                    {
-                        // subselect
-                        if ($name = array_search($field_index, $subselect_before))
-                        {
-                            if (!isset($fields_object[$name]))
-                            {
-                                $fdata = $this->_parse_field_names($name, 'set_field_types');
-                                $this->fields[$name] = reset($fdata);
-                            }
-                            unset($subselect_before[$name]);
-                        }
-                        if ($name = array_search($field_index, $fk_before))
-                        {
-                            if (!isset($fields_object[$name]))
-                            {
-                                $fdata = $this->_parse_field_names($name, 'set_field_types');
-                                $this->fields[$name] = reset($fdata);
-                            }
-                            unset($fk_before[$name]);
-                        }
-                        $this->fields[$field_index] = $field;
-                    }
-                    if (count($subselect_before))
-                    {
-                        foreach ($subselect_before as $name => $before)
-                        {
-                            if (!isset($fields_object[$name]))
-                            {
-                                $fdata = $this->_parse_field_names($name, 'set_field_types');
-                                $this->fields[$name] = reset($fdata);
-                            }
-                            unset($subselect_before[$name]);
-                        }
-
-                    }
-                    if (count($fk_before))
-                    {
-                        foreach ($fk_before as $name => $before)
-                        {
-                            if (!isset($fields_object[$name]))
-                            {
-                                $fdata = $this->_parse_field_names($name, 'set_field_types');
-                                $this->fields[$name] = reset($fdata);
-                            }
-                            unset($fk_before[$name]);
-                        }
-                    }
-                }
-                elseif ($fk_before)
-                {
-                    foreach ($fields as $field_index => $field)
-                    {
-                        if ($name = array_search($field_index, $fk_before))
-                        {
-                            if (!isset($fields_object[$name]))
-                            {
-                                $fdata = $this->_parse_field_names($name, 'set_field_types');
-                                $this->fields[$name] = reset($fdata);
-                            }
-                            unset($fk_before[$name]);
-                        }
-                        $this->fields[$field_index] = $field;
-                    }
-                    if (count($fk_before))
-                    {
-                        foreach ($fk_before as $name => $before)
-                        {
-                            if (!isset($fields_object[$name]))
-                            {
-                                $fdata = $this->_parse_field_names($name, 'set_field_types');
-                                $this->fields[$name] = reset($fdata);
-                            }
-                            unset($fk_before[$name]);
-                        }
-                    }
-                }
-                else
-                {
-                    $this->fields = $fields;
-                }
+                unset($fk_before[$name]);
             }
+            $this->columns[$field_index] = $field;
+        }
+        if (count($subselect_before))
+        {
+            foreach ($subselect_before as $name => $before)
+            {
+                if (!isset($fields_object[$name]))
+                {
+                    $fdata = $this->_parse_field_names($name, 'set_field_types');
+                    $this->columns[$name] = reset($fdata);
+                }
+                unset($subselect_before[$name]);
+            }
+        }
+        if (count($fk_before))
+        {
+            foreach ($fk_before as $name => $before)
+            {
+                if (!isset($fields_object[$name]))
+                {
+                    $fdata = $this->_parse_field_names($name, 'set_field_types');
+                    $this->columns[$name] = reset($fdata);
+                }
+                unset($fk_before[$name]);
+            }
+        }
+    }
+    elseif ($mode != 'create')
+    {
+        $subselect_before = $this->subselect_before;
+        foreach ($fields as $field_index => $field)
+        {
+            // subselect
+            if ($name = array_search($field_index, $subselect_before))
+            {
+                if (!isset($fields_object[$name]))
+                {
+                    $fdata = $this->_parse_field_names($name, 'set_field_types');
+                    $this->fields[$name] = reset($fdata);
+                }
+                unset($subselect_before[$name]);
+            }
+            if ($name = array_search($field_index, $fk_before))
+            {
+                if (!isset($fields_object[$name]))
+                {
+                    $fdata = $this->_parse_field_names($name, 'set_field_types');
+                    $this->fields[$name] = reset($fdata);
+                }
+                unset($fk_before[$name]);
+            }
+            $this->fields[$field_index] = $field;
+        }
+        if (count($subselect_before))
+        {
+            foreach ($subselect_before as $name => $before)
+            {
+                if (!isset($fields_object[$name]))
+                {
+                    $fdata = $this->_parse_field_names($name, 'set_field_types');
+                    $this->fields[$name] = reset($fdata);
+                }
+                unset($subselect_before[$name]);
+            }
+
+        }
+        if (count($fk_before))
+        {
+            foreach ($fk_before as $name => $before)
+            {
+                if (!isset($fields_object[$name]))
+                {
+                    $fdata = $this->_parse_field_names($name, 'set_field_types');
+                    $this->fields[$name] = reset($fdata);
+                }
+                unset($fk_before[$name]);
+            }
+        }
+    }
+    elseif ($fk_before)
+    {
+        foreach ($fields as $field_index => $field)
+        {
+            if ($name = array_search($field_index, $fk_before))
+            {
+                if (!isset($fields_object[$name]))
+                {
+                    $fdata = $this->_parse_field_names($name, 'set_field_types');
+                    $this->fields[$name] = reset($fdata);
+                }
+                unset($fk_before[$name]);
+            }
+            $this->fields[$field_index] = $field;
+        }
+        if (count($fk_before))
+        {
+            foreach ($fk_before as $name => $before)
+            {
+                if (!isset($fields_object[$name]))
+                {
+                    $fdata = $this->_parse_field_names($name, 'set_field_types');
+                    $this->fields[$name] = reset($fdata);
+                }
+                unset($fk_before[$name]);
+            }
+        }
+    }
+    else
+    {
+        $this->fields = $fields;
+    }
+}
+
 
             if (!$this->primary_key)
             {
@@ -13869,21 +13877,26 @@ class Xcrud
         return '';
     }
     
-    protected function renderButton($field,$value)
-    {
-        $out = "";
-        $icon = "none";
-        $task = "edit";
-        $tag = array(
-            'tag' => 'a',
-            'href' => 'javascript:;',
-            'data-task' => $task,
-            'data-editmode' => 'side');
-            $tag['class'] = $class;
-            $out .= $this->open_tag(array('tag' => 'i', 'class' => $icon)) . $this->close_tag('i') . ' ';
-            $out .= $this->close_tag($tag);
-            return $out;   
-    }
+    protected function renderButton($field, $value)
+{
+    $out = "";
+    $icon = "none";
+    $task = "edit";
+    $class = 'btn btn-sm btn-primary'; // ← beri nilai default di sini
+
+    $tag = array(
+        'tag' => 'a',
+        'href' => 'javascript:;',
+        'data-task' => $task,
+        'data-editmode' => 'side'
+    );
+
+    $tag['class'] = $class;
+    $out .= $this->open_tag(array('tag' => 'i', 'class' => $icon)) . $this->close_tag('i') . ' ';
+    $out .= $this->close_tag($tag);
+    return $out;
+}
+
     protected function mysql2datetime($date)
     {
         if ($date && $date != '0000-00-00 00:00:00')
@@ -14322,4 +14335,5 @@ class Xcrud_postdata
     {
         return $this->postdata;
     }
+}
 }

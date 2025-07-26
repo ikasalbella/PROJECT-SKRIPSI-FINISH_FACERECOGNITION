@@ -152,7 +152,6 @@
     }
 
     ul.timeline>li>.timeline-panel {
-        width: calc(100% - 90px);
         width: -moz-calc(100% - 90px);
         width: -webkit-calc(100% - 90px);
     }
@@ -202,3 +201,74 @@
 .form-group{
     margin-bottom: 8px!important;
 }
+.btn-primary {
+  background-color: #0d6efd !important;
+  border-color: #0d6efd !important;
+}
+.btn-primary:hover {
+  background-color: #0b5ed7 !important;
+  border-color: #0a58ca !important;
+}
+
+.form-group {
+  margin-bottom: 8px !important;
+}
+
+.header-welcome {
+    background-color: #3498db;
+    color: white;
+    padding: 30px 25px;
+    font-size: 22px;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 8px;
+}
+
+.card-box {
+    background: #ffffff;
+    padding: 15px 20px;
+    border-radius: 6px;
+    box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    min-width: 230px;
+}
+
+.card-box .icon {
+    font-size: 30px;
+    margin-right: 15px;
+    color: #3498db;
+}
+
+.card-box .value {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+}
+
+.welcome-banner {
+    background-color: #2196f3; /* biru terang seperti tombol LOGOUT */
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 24px;
+    margin-bottom: 30px;
+    border-radius: 0 0 8px 8px;
+}
+
+/* Ganti warna primary agar jadi biru sesuai keinginan */
+.bg-primary {
+  background-color: #3093FB !important;
+  border-color: #3093FB !important;
+}
+
+/* Khusus nav-link aktif */
+.nav-link.active.bg-primary,
+.nav-link.active.bg-primary:hover,
+.nav-link.active.bg-primary:focus {
+  background-color: #3093FB !important;
+  color: #ffffff !important;
+}
+
+

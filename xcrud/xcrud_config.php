@@ -30,8 +30,8 @@
  * @license   https://xcrud.net
  * @email   xcrud17@gmail.com
  */
-class Xcrud_config
-{
+if (!class_exists('Xcrud_config')) {
+    class Xcrud_config {
     // default connection
     public static $dbname = 'faceapi'; // Your database name
     public static $dbuser = 'root'; // Your database username
@@ -266,4 +266,5 @@ class Xcrud_config
     //public static $enable_advanced_search = false;
 
 
+}
 }

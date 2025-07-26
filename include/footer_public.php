@@ -2,7 +2,7 @@
     <div class="container py-3">
         <div class="row">
             <div class="col-md-6">
-                <p>&copy; Nusa Putra University</p>
+                <p>&copy; Id Cloudhost</p>
             </div>
             <div class="col-md-6 text-md-right">
                 <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a>

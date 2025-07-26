@@ -10,7 +10,8 @@ if (!defined('XCRUD_PATH')) {
     define('XCRUD_PATH', str_replace('\\', '/', dirname(__file__))); // str_replace - windows trick
 }
 
-require (XCRUD_PATH . '/xcrud_config.php'); // configuration
+require_once('xcrud/xcrud_config.php');
+ // configuration
 require (XCRUD_PATH . '/xcrud_db.php'); // database class
 mb_internal_encoding(Xcrud_config::$mbencoding); // sets multibyte encoding globaly
 date_default_timezone_set(@date_default_timezone_get()); // xcrud code not depends on timezone, but this can fix some warnings
@@ -20,6 +21,7 @@ date_default_timezone_set('Africa/Nairobi');
     set_magic_quotes_runtime(0);
 }*/
 
+if (!class_exists('NamaClass')) {
 class Xcrud
 {
     private $demo_mode = false;
@@ -6330,18 +6332,19 @@ class Xcrud
             }
 
             // resorting
-            if ($fields_object && (!isset($this->reverse_fields[$mode]) || !$this->reverse_fields[$mode]))
-            {
-                $fields = array_merge($fields_object, $fields);
-                if ($mode == 'list')
-                {
-                    $this->columns = $fields;
-                }
-                else
-                {
-                    $this->fields = $fields;
-                }
-            }
+            $fields_object = isset($fields_object) ? $fields_object : [];
+
+if ($fields_object && (!isset($this->reverse_fields[$mode]) || !$this->reverse_fields[$mode]))
+{
+    $fields = array_merge($fields_object, $fields);
+    
+    if ($mode == 'list') {
+        $this->columns = $fields;
+    } else {
+        $this->fields = $fields;
+    }
+}
+
             else
             {
                 if ($mode !== 'view' && $mode != 'list')
@@ -14085,6 +14088,7 @@ class Xcrud
                 }
                 break;
             case 'bool':
+                $phrase = $phrase ?? '';
                 if (!isset($fieldlist['bool']) or $field == $this->column)
                 {
                     $attr['data-fieldtype'] = 'bool';
@@ -14142,6 +14146,7 @@ class Xcrud
                             }
                         }
                     }
+                    $phrase = $phrase ?? [];
                     $fieldlist['date'] .= $this->close_tag('select');
                     $attr['type'] = 'text';
                     $attr['name'] = 'phrase][from';
@@ -14166,6 +14171,7 @@ class Xcrud
                 {
                     foreach ($this->field_attr[$field]['values'] as $optkey => $opt)
                     {
+                        $phrase = $phrase ?? '';
                         if (is_array($opt))
                         {
                             $tmp .= $this->open_tag(array('tag' => 'optgroup', 'label' => $optkey));
@@ -14379,6 +14385,7 @@ class Xcrud
                             }
                            
                             $out .= $this->open_tag($item, $class, $attr);
+                            $arrows = $arrows ?? ['asc' => '&uarr;', 'desc' => '&darr;'];
                             if ($this->order_column == $field && $arrows && $this->is_sortable)
                             {
                                 $out .= $arrows[$this->order_direct];
@@ -16598,21 +16605,29 @@ class Xcrud
         return '';
     }
     
-    protected function renderButton($field,$value)
-    {
-        $out = "";
-        $icon = "none";
-        $task = "edit";
-        $tag = array(
-            'tag' => 'a',
-            'href' => 'javascript:;',
-            'data-task' => $task,
-            'data-editmode' => 'side');
-            $tag['class'] = $class;
-            $out .= $this->open_tag(array('tag' => 'i', 'class' => $icon)) . $this->close_tag('i') . ' ';
-            $out .= $this->close_tag($tag);
-            return $out;   
-    }
+    protected function renderButton($field, $value)
+{
+    $out = "";
+    $icon = "none";
+    $task = "edit";
+
+    $class = $class ?? ''; // ← Fix error: inisialisasi $class
+
+    $tag = array(
+        'tag' => 'a',
+        'href' => 'javascript:;',
+        'data-task' => $task,
+        'data-editmode' => 'side'
+    );
+    
+    $tag['class'] = $class;
+
+    $out .= $this->open_tag(array('tag' => 'i', 'class' => $icon)) . $this->close_tag('i') . ' ';
+    $out .= $this->close_tag($tag);
+    
+    return $out;   
+}
+
     protected function mysql2datetime($date)
     {
         if ($date && $date != '0000-00-00 00:00:00')
@@ -17057,4 +17072,5 @@ class Xcrud_postdata
     {
         return $this->postdata;
     }
+}
 }

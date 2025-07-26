@@ -56,7 +56,7 @@ $setting = mysqli_fetch_assoc(mysqli_query($conn, 'SELECT * FROM setting LIMIT 1
 <body>
     <nav class="navbar navbar-expand-sm border-bottom bg-white">
         <div class="container">
-            <a href="/"><img class="w3-padding" src="/assets/images/logo.png" style="width: 200px"></a>
+            <a href="/"><img class="w3-padding" src="assets/images/logo-idcloudhost.png" style="width: 200px"></a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -66,6 +66,6 @@ $setting = mysqli_fetch_assoc(mysqli_query($conn, 'SELECT * FROM setting LIMIT 1
                 </ul>
             </div>
 
-            <a href="/login.php" class="btn btn-success my-2 my-sm-0"><i class="fa fa-sign-in"></i> LOGIN</a>
+<a href="/login.php" class="btn btn-success my-2 my-sm-0 d-none"><i class="fa fa-sign-in"></i> LOGIN</a>
         </div>
     </nav>

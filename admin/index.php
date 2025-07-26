@@ -1,60 +1,132 @@
 <?php
-// Start output buffering
-ob_start();
-require __DIR__ . '../../include/header.php';
-$id_user = $_SESSION['id_user'];
-// cek akses level
-if (!in_array($_SESSION['akses_level'], ['admin'])) {
-    header('Location:../login.php');
-    exit();
-}
+session_start();
+require_once '../koneksi.php'; // Pastikan path ini sesuai
 
-// Output the buffered content
-ob_end_flush();
-?>
-<script type="text/javascript" src="../assets/js/Chart.min.js"></script>
-
-<?php
-// $candidate = mysqli_num_rows(mysqli_query($conn, "SELECT * FROM candidate"));
+include '../include/header.php';
 ?>
 
-<!-- end query -->
-<!-- user -->
-<div class="row mb-4">
+<div class="row text-center mb-4">
+    <?php
+    // Query data
+    $jumlahKaryawan = mysqli_num_rows(mysqli_query($conn, "SELECT * FROM karyawan"));
+    $jumlahShift    = mysqli_num_rows(mysqli_query($conn, "SELECT * FROM shift"));
+    $absensiHariIni = mysqli_num_rows(mysqli_query($conn, "SELECT * FROM absensi WHERE DATE(tanggal_absensi) = CURDATE()"));
+    ?>
 
-    <?php $karyawan = mysqli_num_rows(mysqli_query($conn, "SELECT * FROM karyawan ")); ?>
-
-    <div class="col-lg-3 col-md-6">
-        <div class="card card-primary">
-            <div class="card-header">
-                <div class="d-flex justify-content-between" style="font-size: 50px">
-                    <span class="fa fa-users me-2"></span>
-                    <span style="">
-                        <?php echo $karyawan ?>
-                    </span>
-                </div>
-                <div>
-                    <b>Karyawan</b>
-                </div>
+    <!-- Data Karyawan -->
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <img src="../assets/images/karyawan1.png" width="50" class="mb-2" alt="Icon Karyawan">
+                <h4><?= $jumlahKaryawan ?></h4>
+                <p class="mb-0">Data Karyawan</p>
             </div>
         </div>
     </div>
 
-    <div class="col-lg-3 col-md-6">
-        <div class="card card-primary">
-            <div class="card-header">
-                <div style="font-size: 25px;">
-                    <?php echo date('Y-m-d H:i') ?>
+    <!-- Shift -->
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <img src="../assets/images/shift1.png" width="50" class="mb-2" alt="Icon Shift">
+                <h4><?= $jumlahShift ?></h4>
+                <p class="mb-0">Shift</p>
+            </div>
+        </div>
+    </div>
 
-                </div>
-                <div><b>Current Date</b></div>
-
+    <!-- Absensi Hari Ini -->
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <img src="../assets/images/absensi1.png" width="50" class="mb-2" alt="Icon Absensi">
+                <h4><?= $absensiHariIni ?></h4>
+                <p class="mb-0">Absensi Hari Ini</p>
             </div>
         </div>
     </div>
 </div>
 
-<?p../hp
-require __DIR__ . '../include/footer.php';
+<!-- Waktu -->
+<div class="row">
+    <div class="col-lg-12 text-center">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h4 id="clock" class="mb-0"></h4>
+                <p>Current Date & Time</p>
+            </div>
+        </div>
+    </div>
+</div>
 
-?>
+<!-- Script Jam -->
+<script>
+function updateClock() {
+    const now = new Date();
+    const formatted = now.getFullYear() + "-" +
+                      String(now.getMonth() + 1).padStart(2, '0') + "-" +
+                      String(now.getDate()).padStart(2, '0') + " " +
+                      String(now.getHours()).padStart(2, '0') + ":" +
+                      String(now.getMinutes()).padStart(2, '0') + ":" +
+                      String(now.getSeconds()).padStart(2, '0');
+    document.getElementById('clock').innerText = formatted;
+}
+setInterval(updateClock, 1000);
+updateClock();
+</script>
+
+<!-- Menambahkan Script Face API JS -->
+<script defer src="../assets/face-api.js/face-api.min.js"></script>
+
+<script>
+    async function loadModels() {
+        await faceapi.nets.ssdMobilenetv1.loadFromUri('../models');  // Ganti dengan path models yang sesuai
+        await faceapi.nets.faceLandmark68Net.loadFromUri('../models');
+        await faceapi.nets.faceRecognitionNet.loadFromUri('../models');
+
+        startVideo(); // Mulai video setelah model dimuat
+    }
+
+    async function startVideo() {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: {} });
+        inputVideo.srcObject = stream;
+        inputVideo.onloadeddata = () => {
+            setInterval(detectFace, 100); // Deteksi wajah setiap 100ms
+        };
+    }
+
+    async function detectFace() {
+        const detections = await faceapi.detectAllFaces(inputVideo)
+            .withFaceLandmarks()
+            .withFaceDescriptors();
+
+        const faceDescriptors = detections.map(d => d.descriptor);
+
+        sendFaceDescriptorToServer(faceDescriptors);
+    }
+
+    async function sendFaceDescriptorToServer(faceDescriptors) {
+        const response = await fetch('proses_absensi.php', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ faceDescriptors: faceDescriptors })
+        });
+
+        const result = await response.json();
+        if (result.status === 'success') {
+            alert('Absen berhasil');
+        } else {
+            alert('Wajah tidak terdeteksi atau tidak cocok');
+        }
+    }
+
+    loadModels(); // Memulai video dan model setelah halaman dimuat
+</script>
+
+<!-- Video dan Canvas untuk Deteksi Wajah -->
+<video id="inputVideo" width="720" height="560" autoplay muted></video>
+<canvas id="overlay" width="720" height="560"></canvas>
+
+<?php include '../include/footer.php'; ?>

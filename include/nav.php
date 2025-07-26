@@ -1,59 +1,99 @@
-<nav class="navbar navbar-expand-sm bg-light navbar-light mb-4 border-bottom">
+<!-- Navbar Admin -->
+<nav class="navbar navbar-expand-lg custom-navbar">
     <div class="container">
-        <a class="navbar-brand"
-            href="/">
-            <img src="/assets/images/logo.png" height="50px">
+        <!-- Logo -->
+        <a class="navbar-brand text-white d-flex align-items-center" href="/">
+            <img src="../assets/images/idcloudhost.png" class="logo-navbar" alt="Logo">
         </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar">
+
+        <!-- Toggle (mobile) -->
+        <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
-        <div class="collapse navbar-collapse" id="collapsibleNavbar">
+
+        <!-- Isi Menu -->
+        <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
+            <!-- Menu kiri (Admin Only) -->
             <ul class="navbar-nav me-auto">
-                <?php if ($_SESSION['akses_level'] == 'admin'): ?>
-                    <li class="nav-item"><a href="index.php" class="nav-link"><span class="fa fa-star"></span> Dashboard</a>
+                <?php if (isset($_SESSION['akses_level']) && $_SESSION['akses_level'] === 'admin'): ?>
+                    <li class="nav-item">
+                        <a href="index.php" class="nav-link<?php echo $page_name == 'index.php' ? ' active text-white bg-primary rounded px-2' : ' text-white'; ?>">
+                            <img src="../assets/images/home.png" alt="Dashboard" class="icon-navbar"> Dashboard
+                        </a>
                     </li>
-                    <li class="nav-item"><a href="karyawan.php" class="nav-link"><span class="fa fa-list"></span> Karyawan</a></li>
-                    <li class="nav-item"><a href="shift.php" class="nav-link"><span class="fa fa-list"></span> Shift</a></li>
-                    <li class="nav-item"><a href="absensi.php" class="nav-link"><span class="fa fa-star"></span> Absensi</a></li>
-                <?php endif ?>
-
+                    <li class="nav-item">
+                        <a href="karyawan.php" class="nav-link<?php echo $page_name == 'karyawan.php' ? ' active text-white bg-primary rounded px-2' : ' text-white'; ?>">
+                            <img src="../assets/images/karyawan.png" alt="Karyawan" class="icon-navbar"> Karyawan
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="shift.php" class="nav-link<?php echo $page_name == 'shift.php' ? ' active text-white bg-primary rounded px-2' : ' text-white'; ?>">
+                            <img src="../assets/images/shift.png" alt="Shift" class="icon-navbar"> Shift
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="absensi.php" class="nav-link<?php echo $page_name == 'absensi.php' ? ' active text-white bg-primary rounded px-2' : ' text-white'; ?>">
+                            <img src="../assets/images/absensi.png" alt="Absensi" class="icon-navbar"> Absensi
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="lokasi_kantor.php" class="nav-link<?php echo $page_name == 'lokasi_kantor.php' ? ' active text-white bg-primary rounded px-2' : ' text-white'; ?>">
+                            <img src="../assets/images/lokasi.png" alt="Lokasi" class="icon-navbar"> Lokasi Kantor
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="jabatan.php" class="nav-link<?php echo $page_name == 'jabatan.php' ? ' active text-white bg-primary rounded px-2' : ' text-white'; ?>">
+                            <img src="../assets/images/jabatan.png" alt="Jabatan" class="icon-navbar"> Data Jabatan
+                        </a>
+                    </li>
+                <?php endif; ?>
             </ul>
-            <ul class="navbar-nav">
 
+            <!-- Menu kanan -->
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item me-2">
+                    <span class="nav-link text-white fw-semibold"><?php echo $_SESSION['nama']; ?></span>
+                </li>
                 <li class="nav-item">
-                    <a href="#" class="nav-link"><span class="fa fa-user"></span> <?php echo $_SESSION['nama'] ?>
-                        <span class="text-muted">(<?php echo $_SESSION['akses_level'] ?>)</span>
+                    <a href="../include/logout.php" class="btn btn-light btn-sm px-3 rounded-pill fw-bold">
+                        LOGOUT
                     </a>
                 </li>
-                <li class="nav-item"><a href="../logout.php" onclick="return confirm('Are you sure?')" class="nav-link">
-                        <span class="fa fa-sign-out"></span> Logout</a>
-                </li>
             </ul>
-
         </div>
     </div>
 </nav>
 
-<div class="container">
-    <div class="row">
-        <div class="col-md-12">
-            <!-- notif pesan success -->
-            <?php if (!empty($_SESSION['pesan'])) { ?>
-                <div class="alert alert-success">
-                    <i class="fa fa-check"></i>
-                    <?php echo $_SESSION['pesan']; ?>
-                    <?php $_SESSION['pesan'] = ''; ?>
-                </div>
-                <br>
-            <?php } ?>
-            <!-- end notif pesan success -->
-            <!-- notif pesan ewrror -->
-            <?php if (!empty($_SESSION['error'])) { ?>
-                <div class="alert alert-danger">
-                    <i class="fa fa-check"></i>
-                    <?php echo $_SESSION['error']; ?>
-                    <?php $_SESSION['error'] = ''; ?>
-                </div>
-                <br>
-            <?php } ?>
-            <!-- end notif pesan ewrror -->
+<!-- Tambahkan CSS -->
+<style>
+    .custom-navbar {
+        background-color: #009cdc;
+        border-bottom: 1px solid #dee2e6;
+        height: 70px;
+        display: flex;
+        align-items: center;
+    }
+
+    .logo-navbar {
+        width: 160px;
+        height: auto;
+        object-fit: contain;
+    }
+
+    .custom-toggler {
+        border-color: white;
+    }
+
+    .nav-link.text-white {
+        color: white !important;
+    }
+
+    /* Style ikon PNG */
+    .icon-navbar {
+        width: 20px;
+        height: 20px;
+        margin-right: 5px;
+        vertical-align: middle;
+    }
+</style>

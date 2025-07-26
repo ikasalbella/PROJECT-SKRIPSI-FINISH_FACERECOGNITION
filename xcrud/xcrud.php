@@ -10,8 +10,11 @@ if (!defined('XCRUD_PATH')) {
     define('XCRUD_PATH', str_replace('\\', '/', dirname(__file__))); // str_replace - windows trick
 }
 
-require (XCRUD_PATH . '/xcrud_config.php'); // configuration
-require (XCRUD_PATH . '/xcrud_db.php'); // database class
+require_once(__DIR__ . '/xcrud_config.php');
+
+ // configuration
+require_once(XCRUD_PATH . '/xcrud_db.php'); // ini juga aman
+ // database class
 mb_internal_encoding(Xcrud_config::$mbencoding); // sets multibyte encoding globaly
 date_default_timezone_set(@date_default_timezone_get()); // xcrud code not depends on timezone, but this can fix some warnings
 date_default_timezone_set('Africa/Nairobi');
@@ -20,8 +23,9 @@ date_default_timezone_set('Africa/Nairobi');
     set_magic_quotes_runtime(0);
 }*/
 
-class Xcrud
-{
+if (!class_exists('Xcrud')) {
+    class Xcrud{
+
     private $demo_mode = false;
     private $log_user_id = "";
     private $log_role_id = ""; 
@@ -6876,18 +6880,22 @@ protected function _render_api_method($response)
             }
 
             // resorting
-            if ($fields_object && (!isset($this->reverse_fields[$mode]) || !$this->reverse_fields[$mode]))
-            {
-                $fields = array_merge($fields_object, $fields);
-                if ($mode == 'list')
-                {
-                    $this->columns = $fields;
-                }
-                else
-                {
-                    $this->fields = $fields;
-                }
-            }
+            $fields_object = $fields_object ?? [];
+
+if ($fields_object && (!isset($this->reverse_fields[$mode]) || !$this->reverse_fields[$mode]))
+{
+    $fields = array_merge($fields_object, $fields);
+    
+    if ($mode == 'list')
+    {
+        $this->columns = $fields;
+    }
+    else
+    {
+        $this->fields = $fields;
+    }
+}
+
             else
             {
                 if ($mode !== 'view' && $mode != 'list')
@@ -14984,6 +14992,8 @@ $att = json_encode($flatpickrConfig, JSON_UNESCAPED_SLASHES);*/
                 }
                 break;
             case 'bool':
+                $phrase = $phrase ?? '';
+
                 if (!isset($fieldlist['bool']) or $field == $this->column)
                 {
                     $attr['data-fieldtype'] = 'bool';
@@ -15041,6 +15051,8 @@ $att = json_encode($flatpickrConfig, JSON_UNESCAPED_SLASHES);*/
                             }
                         }
                     }
+                    $phrase = $phrase ?? '';
+
                     $fieldlist['date'] .= $this->close_tag('select');
                     $attr['type'] = 'text';
                     $attr['name'] = 'phrase][from';
@@ -15065,6 +15077,8 @@ $att = json_encode($flatpickrConfig, JSON_UNESCAPED_SLASHES);*/
                 {
                     foreach ($this->field_attr[$field]['values'] as $optkey => $opt)
                     {
+                        $phrase = $phrase ?? '';
+
                         if (is_array($opt))
                         {
                             $tmp .= $this->open_tag(array('tag' => 'optgroup', 'label' => $optkey));
@@ -15278,16 +15292,18 @@ $att = json_encode($flatpickrConfig, JSON_UNESCAPED_SLASHES);*/
                             }
                            
                             $out .= $this->open_tag($item, $class, $attr);
-                            if ($this->order_column == $field && $arrows && $this->is_sortable)
-                            {
-                                $out .= $arrows[$this->order_direct];
-                            }
-                            
-                            //Set Header Properties & Attributes
-                            $tabulatorColObj['field'] = $newField[1];
-                            $tabulatorColObj['title'] = $fieldname; // $out;
-                            $tabulatorColObj['action'] = 'Action'; // $out;
-                          
+                            $arrows = $arrows ?? ['asc' => '&uarr;', 'desc' => '&darr;']; // ← Fix inisialisasi
+
+if ($this->order_column == $field && $arrows && $this->is_sortable)
+{
+    $out .= $arrows[$this->order_direct];
+}
+
+// Set Header Properties & Attributes
+$tabulatorColObj['field'] = $newField[1];
+$tabulatorColObj['title'] = $fieldname; // $out;
+$tabulatorColObj['action'] = 'Action'; // $out;
+
                             if (isset($this->column_width[$field])){
                                $tabulatorColObj['width'] = $this->column_width[$field]; // $out;
                             }
@@ -17553,21 +17569,31 @@ $att = json_encode($flatpickrConfig, JSON_UNESCAPED_SLASHES);*/
         return '';
     }
     
-    protected function renderButton($field,$value)
-    {
-        $out = "";
-        $icon = "none";
-        $task = "edit";
-        $tag = array(
-            'tag' => 'a',
-            'href' => 'javascript:;',
-            'data-task' => $task,
-            'data-editmode' => 'side');
-            $tag['class'] = $class;
-            $out .= $this->open_tag(array('tag' => 'i', 'class' => $icon)) . $this->close_tag('i') . ' ';
-            $out .= $this->close_tag($tag);
-            return $out;   
-    }
+    protected function renderButton($field, $value)
+{
+    $out = "";
+    $icon = "fas fa-edit"; // Misal pakai Font Awesome icon edit
+    $task = "edit";
+    $class = "btn btn-sm btn-primary"; // Tambahkan definisi class button
+
+    $tag = array(
+        'tag' => 'a',
+        'href' => 'javascript:;',
+        'data-task' => $task,
+        'data-editmode' => 'side',
+        'class' => $class
+    );
+
+    // Buka tag <a>
+    $out .= $this->open_tag($tag);
+    // Tambahkan icon <i class="fas fa-edit"></i>
+    $out .= $this->open_tag(array('tag' => 'i', 'class' => $icon)) . $this->close_tag('i');
+    // Tutup tag <a>
+    $out .= $this->close_tag('a');
+
+    return $out;
+}
+
     protected function mysql2datetime($date)
     {
         if ($date && $date != '0000-00-00 00:00:00')
@@ -18012,4 +18038,5 @@ class Xcrud_postdata
     {
         return $this->postdata;
     }
+}
 }
