@@ -10,6 +10,7 @@ if ($_SESSION['akses_level'] !== 'karyawan') {
 }
 ob_end_flush();
 ?>
+
 <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
 
 <?php
@@ -19,17 +20,19 @@ $karyawan = mysqli_fetch_assoc(mysqli_query($conn, "SELECT * FROM karyawan WHERE
 <div class="row mb-4">
     <div class="col-lg-6 col-md-6">
         <div class="card card-primary">
-            <div class="card-header">
-                Absensi
-            </div>
+            <div class="card-header">Absensi</div>
             <div class="card-body">
                 <div class="alert alert-danger">
                     Silahkan scan wajah anda untuk bisa melakukan presensi
                 </div>
-                <video id="video" width="auto" height="400" autoplay muted></video>
+                <div style="position: relative;">
+                    <video id="video" width="100%" height="400" autoplay muted></video>
+                    <canvas id="overlay" style="position: absolute; top: 0; left: 0;"></canvas>
+                </div>
 
                 <script>
                     const video = document.getElementById('video');
+                    const canvas = document.getElementById('overlay');
 
                     function getDistanceFromLatLonInMeters(lat1, lon1, lat2, lon2) {
                         const R = 6371000;
@@ -44,7 +47,9 @@ $karyawan = mysqli_fetch_assoc(mysqli_query($conn, "SELECT * FROM karyawan WHERE
 
                     async function startVideo() {
                         try {
-                            const stream = await navigator.mediaDevices.getUserMedia({ video: {} });
+                            const stream = await navigator.mediaDevices.getUserMedia({
+                                video: {}
+                            });
                             video.srcObject = stream;
                         } catch (err) {
                             alert("Tidak bisa akses kamera: " + err);
@@ -53,8 +58,6 @@ $karyawan = mysqli_fetch_assoc(mysqli_query($conn, "SELECT * FROM karyawan WHERE
 
                     async function runFaceCompare() {
                         await faceapi.nets.tinyFaceDetector.loadFromUri('models');
-                        await faceapi.nets.faceRecognitionNet.loadFromUri('models');
-                        await faceapi.nets.faceLandmark68Net.loadFromUri('models');
                         await faceapi.nets.faceRecognitionNet.loadFromUri('models');
                         await faceapi.nets.faceLandmark68Net.loadFromUri('models');
 
@@ -72,25 +75,48 @@ $karyawan = mysqli_fetch_assoc(mysqli_query($conn, "SELECT * FROM karyawan WHERE
                         await startVideo();
 
                         video.addEventListener('play', async () => {
+                            faceapi.matchDimensions(canvas, video);
+
                             const labeledDescriptor = new faceapi.LabeledFaceDescriptors('Dikenal', [imgDescriptor.descriptor]);
                             const matcher = new faceapi.FaceMatcher(labeledDescriptor, 0.4);
 
                             const interval = setInterval(async () => {
-                                const detection = await faceapi
-                                    .detectSingleFace(video, new faceapi.TinyFaceDetectorOptions())
+                                const detections = await faceapi
+                                    .detectAllFaces(video, new faceapi.TinyFaceDetectorOptions())
                                     .withFaceLandmarks()
-                                    .withFaceDescriptor();
+                                    .withFaceDescriptors();
 
-                                if (detection) {
-                                    const result = matcher.findBestMatch(detection.descriptor);
-                                    if (result.label === 'Dikenal') {
+                                const resizedDetections = faceapi.resizeResults(detections, {
+                                    width: video.videoWidth,
+                                    height: video.videoHeight
+                                });
+
+                                canvas.width = video.videoWidth;
+                                canvas.height = video.videoHeight;
+                                const ctx = canvas.getContext('2d');
+                                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                                faceapi.draw.drawDetections(canvas, resizedDetections);
+                                faceapi.draw.drawFaceLandmarks(canvas, resizedDetections);
+
+                                if (resizedDetections.length > 0) {
+                                    const detection = resizedDetections[0];
+                                    const bestMatch = matcher.findBestMatch(detection.descriptor);
+                                    const box = detection.detection.box;
+                                    const confidence = detection.detection.score;
+
+                                    // Tampilkan confidence score
+                                    ctx.font = '16px Arial';
+                                    ctx.fillStyle = 'red';
+                                    ctx.fillText(`Confidence: ${(confidence * 100).toFixed(2)}%`, box.x, box.y - 10);
+
+                                    if (bestMatch.label === 'Dikenal') {
                                         clearInterval(interval);
-
-                                        navigator.geolocation.getCurrentPosition(function (position) {
+                                        navigator.geolocation.getCurrentPosition(function(position) {
                                             const userLat = position.coords.latitude;
                                             const userLon = position.coords.longitude;
 
-                                            const centerLat = -6.200000; // lokasi kantor
+                                            const centerLat = -6.200000; // Lokasi kantor
                                             const centerLon = 106.816666;
                                             const maxDistance = 100;
 
@@ -109,17 +135,15 @@ $karyawan = mysqli_fetch_assoc(mysqli_query($conn, "SELECT * FROM karyawan WHERE
                                                 const id_karyawan = '<?= $karyawan['id_karyawan'] ?>';
                                                 const tipe_absensi = '<?= $tipe_absensi ?>';
 
-                                                // Kirim ke backend dengan lokasi
-                                                window.location.href = `set_kehadiran.php?id_karyawan=${id_karyawan}&tanggal_absensi=${tanggal_absensi}&tipe_absensi=${tipe_absensi}&latitude=${userLat}&longitude=${userLon}`;
+                                                // Kirim ke backend
+                                                // window.location.href = `set_kehadiran.php?id_karyawan=${id_karyawan}&tanggal_absensi=${tanggal_absensi}&tipe_absensi=${tipe_absensi}&latitude=${userLat}&longitude=${userLon}`;
                                             }
 
-                                        }, function (error) {
+                                        }, function(error) {
                                             alert("❌ Gagal ambil lokasi: " + error.message);
                                         });
-
                                     } else {
-                                        alert("❌ Wajah tidak cocok!");
-                                        clearInterval(interval);
+                                        console.log("❌ Wajah tidak cocok.");
                                     }
                                 }
 
