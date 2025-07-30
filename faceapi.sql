@@ -1,197 +1,176 @@
--- MariaDB dump 10.19  Distrib 10.4.24-MariaDB, for Win64 (AMD64)
+-- phpMyAdmin SQL Dump
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
 --
--- Host: localhost    Database: faceapi
--- ------------------------------------------------------
--- Server version	10.4.24-MariaDB
+-- Host: localhost:3306
+-- Waktu pembuatan: 30 Jul 2025 pada 14.48
+-- Versi server: 8.0.30
+-- Versi PHP: 8.2.22
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
 /*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
 /*!40101 SET NAMES utf8mb4 */;
-/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
-/*!40103 SET TIME_ZONE='+00:00' */;
-/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
-/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
-/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
-/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 
 --
--- Table structure for table `absensi`
+-- Database: `faceapi`
 --
 
-DROP TABLE IF EXISTS `absensi`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `absensi`
+--
+
 CREATE TABLE `absensi` (
-  `id_absensi` int(11) NOT NULL AUTO_INCREMENT,
-  `id_karyawan` int(11) NOT NULL,
+  `id_absensi` int NOT NULL,
+  `id_karyawan` int NOT NULL,
   `tanggal_absensi` datetime NOT NULL,
   `tipe_absensi` enum('Masuk','Pulang') NOT NULL,
   `latitude` double DEFAULT NULL,
-  `longitude` double DEFAULT NULL,
-  PRIMARY KEY (`id_absensi`)
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4;
-/*!40101 SET character_set_client = @saved_cs_client */;
+  `longitude` double DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `absensi`
+-- Dumping data untuk tabel `absensi`
 --
 
-LOCK TABLES `absensi` WRITE;
-/*!40000 ALTER TABLE `absensi` DISABLE KEYS */;
-INSERT INTO `absensi` VALUES (2,1,'2025-07-18 16:55:12','Masuk',NULL,NULL),(3,1,'2025-07-18 16:55:12','Masuk',NULL,NULL),(4,1,'2025-07-18 16:55:38','Masuk',NULL,NULL),(5,1,'2025-07-18 16:56:23','Masuk',NULL,NULL),(6,1,'2025-07-18 16:58:24','Masuk',NULL,NULL),(7,1,'2025-07-18 16:58:35','Pulang',NULL,NULL),(8,1,'2025-07-18 16:58:48','Masuk',NULL,NULL),(9,1,'2025-07-18 16:59:55','Masuk',NULL,NULL),(10,2,'2025-07-18 17:01:29','Masuk',NULL,NULL);
-/*!40000 ALTER TABLE `absensi` ENABLE KEYS */;
-UNLOCK TABLES;
+INSERT INTO `absensi` (`id_absensi`, `id_karyawan`, `tanggal_absensi`, `tipe_absensi`, `latitude`, `longitude`) VALUES
+(17, 1, '2025-07-30 14:26:52', 'Masuk', -6.906731, 106.874365),
+(18, 1, '2025-07-30 14:29:18', 'Masuk', -6.906731, 106.874365),
+(19, 1, '2025-07-30 14:29:23', 'Pulang', -6.906731, 106.874365),
+(20, 1, '2025-07-30 14:29:31', 'Masuk', -6.906731, 106.874365),
+(21, 1, '2025-07-30 14:30:13', 'Masuk', -6.906731, 106.874365),
+(22, 1, '2025-07-30 14:30:39', 'Masuk', -6.906731, 106.874365),
+(23, 1, '2025-07-30 14:30:56', 'Pulang', -6.906731, 106.874365);
+
+-- --------------------------------------------------------
 
 --
--- Table structure for table `jabatan`
+-- Struktur dari tabel `jabatan`
 --
 
-DROP TABLE IF EXISTS `jabatan`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `jabatan` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id_jabatan` int NOT NULL,
   `nama_jabatan` varchar(100) NOT NULL,
-  `deskripsi` text DEFAULT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4;
-/*!40101 SET character_set_client = @saved_cs_client */;
+  `deskripsi` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `jabatan`
+-- Dumping data untuk tabel `jabatan`
 --
 
-LOCK TABLES `jabatan` WRITE;
-/*!40000 ALTER TABLE `jabatan` DISABLE KEYS */;
-INSERT INTO `jabatan` VALUES (2,'teknisi','teknisi');
-/*!40000 ALTER TABLE `jabatan` ENABLE KEYS */;
-UNLOCK TABLES;
+INSERT INTO `jabatan` (`id_jabatan`, `nama_jabatan`, `deskripsi`) VALUES
+(2, 'teknisi', 'teknisi');
+
+-- --------------------------------------------------------
 
 --
--- Table structure for table `karyawan`
+-- Struktur dari tabel `karyawan`
 --
 
-DROP TABLE IF EXISTS `karyawan`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `karyawan` (
-  `id_karyawan` int(11) NOT NULL AUTO_INCREMENT,
+  `id_karyawan` int NOT NULL,
   `foto` text NOT NULL,
   `nama` varchar(255) NOT NULL,
   `email` varchar(255) NOT NULL,
   `hp` varchar(255) NOT NULL,
-  `alamat` text DEFAULT NULL,
+  `alamat` text,
   `temapat_lahir` varchar(255) DEFAULT NULL,
   `tanggal_lahir` date DEFAULT NULL,
   `password` varchar(255) NOT NULL,
-  `id_shift` int(11) NOT NULL,
-  PRIMARY KEY (`id_karyawan`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4;
-/*!40101 SET character_set_client = @saved_cs_client */;
+  `id_shift` int NOT NULL,
+  `id_jabatan` int DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `karyawan`
+-- Dumping data untuk tabel `karyawan`
 --
 
-LOCK TABLES `karyawan` WRITE;
-/*!40000 ALTER TABLE `karyawan` DISABLE KEYS */;
-INSERT INTO `karyawan` VALUES (1,'xzq5gztchj4wo4ssk.jpg','Ikhsan','ikhsan.thohir@gmail.com','0823123123123',NULL,NULL,'2025-07-18','123',1),(2,'hs7cxelwpeogo44w0c.jpg','Ika','ika@gmail.com','8123091023',NULL,NULL,NULL,'123',2);
-/*!40000 ALTER TABLE `karyawan` ENABLE KEYS */;
-UNLOCK TABLES;
+INSERT INTO `karyawan` (`id_karyawan`, `foto`, `nama`, `email`, `hp`, `alamat`, `temapat_lahir`, `tanggal_lahir`, `password`, `id_shift`, `id_jabatan`) VALUES
+(1, 'xzq5gztchj4wo4ssk.jpg', 'Ikhsan', 'ikhsan.thohir@gmail.com', '0823123123123', NULL, NULL, '2025-07-18', '123', 1, NULL),
+(2, 'hs7cxelwpeogo44w0c.jpg', 'Ika', 'ika@gmail.com', '8123091023', NULL, NULL, NULL, '123', 2, NULL),
+(3, 'ayr7wkxhv5s084w804.jpg', 'Saepul', 'saepul@gmail.com', '0182039102', NULL, NULL, NULL, '123', 1, NULL);
+
+-- --------------------------------------------------------
 
 --
--- Table structure for table `lokasi_kantor`
+-- Struktur dari tabel `lokasi_kantor`
 --
 
-DROP TABLE IF EXISTS `lokasi_kantor`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `lokasi_kantor` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` int NOT NULL,
   `nama_lokasi` varchar(100) DEFAULT NULL,
   `latitude` double DEFAULT NULL,
   `longitude` double DEFAULT NULL,
-  `radius` int(11) DEFAULT 100,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4;
-/*!40101 SET character_set_client = @saved_cs_client */;
+  `radius` int DEFAULT '100'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `lokasi_kantor`
+-- Dumping data untuk tabel `lokasi_kantor`
 --
 
-LOCK TABLES `lokasi_kantor` WRITE;
-/*!40000 ALTER TABLE `lokasi_kantor` DISABLE KEYS */;
-INSERT INTO `lokasi_kantor` VALUES (1,'Jl. Raya Bojonggenteng No.2',-6.840802236298289,106.72484614481439,100);
-/*!40000 ALTER TABLE `lokasi_kantor` ENABLE KEYS */;
-UNLOCK TABLES;
+INSERT INTO `lokasi_kantor` (`id`, `nama_lokasi`, `latitude`, `longitude`, `radius`) VALUES
+(1, 'Jl. Raya Bojonggenteng No.2', -6.906731, 106.874365, 100);
+
+-- --------------------------------------------------------
 
 --
--- Table structure for table `setting`
+-- Struktur dari tabel `setting`
 --
 
-DROP TABLE IF EXISTS `setting`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `setting` (
-  `id` int(11) NOT NULL,
-  `nama_website` varchar(255) CHARACTER SET latin1 NOT NULL,
-  `logo` varchar(255) CHARACTER SET latin1 NOT NULL,
-  `alamat` varchar(255) CHARACTER SET latin1 NOT NULL,
-  `deskripsi` text CHARACTER SET latin1 NOT NULL,
-  `theme` varchar(255) CHARACTER SET latin1 NOT NULL,
-  `periode` varchar(255) CHARACTER SET latin1 DEFAULT NULL,
-  `status` varchar(255) CHARACTER SET latin1 NOT NULL DEFAULT 'aktif',
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-/*!40101 SET character_set_client = @saved_cs_client */;
+  `id` int NOT NULL,
+  `nama_website` varchar(255) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
+  `logo` varchar(255) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
+  `alamat` varchar(255) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
+  `deskripsi` text CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
+  `theme` varchar(255) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
+  `periode` varchar(255) CHARACTER SET latin1 COLLATE latin1_swedish_ci DEFAULT NULL,
+  `status` varchar(255) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL DEFAULT 'aktif'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `setting`
+-- Dumping data untuk tabel `setting`
 --
 
-LOCK TABLES `setting` WRITE;
-/*!40000 ALTER TABLE `setting` DISABLE KEYS */;
-INSERT INTO `setting` VALUES (0,'PLO Report','npu_logo_admission-1024x334.png','Sukabumi','Nusa Putra University','',NULL,'aktif');
-/*!40000 ALTER TABLE `setting` ENABLE KEYS */;
-UNLOCK TABLES;
+INSERT INTO `setting` (`id`, `nama_website`, `logo`, `alamat`, `deskripsi`, `theme`, `periode`, `status`) VALUES
+(0, 'PLO Report', 'npu_logo_admission-1024x334.png', 'Sukabumi', 'Nusa Putra University', '', NULL, 'aktif');
+
+-- --------------------------------------------------------
 
 --
--- Table structure for table `shift`
+-- Struktur dari tabel `shift`
 --
 
-DROP TABLE IF EXISTS `shift`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `shift` (
-  `id_shift` int(11) NOT NULL AUTO_INCREMENT,
+  `id_shift` int NOT NULL,
   `nama_shift` varchar(255) NOT NULL,
   `mulai_shift` time NOT NULL,
-  `selesai_shift` time NOT NULL,
-  PRIMARY KEY (`id_shift`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4;
-/*!40101 SET character_set_client = @saved_cs_client */;
+  `selesai_shift` time NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `shift`
+-- Dumping data untuk tabel `shift`
 --
 
-LOCK TABLES `shift` WRITE;
-/*!40000 ALTER TABLE `shift` DISABLE KEYS */;
-INSERT INTO `shift` VALUES (1,'Pagi','07:00:00','15:00:00'),(2,'Sore','15:00:00','23:00:00');
-/*!40000 ALTER TABLE `shift` ENABLE KEYS */;
-UNLOCK TABLES;
+INSERT INTO `shift` (`id_shift`, `nama_shift`, `mulai_shift`, `selesai_shift`) VALUES
+(1, 'Pagi', '07:00:00', '15:00:00'),
+(2, 'Sore', '15:00:00', '23:00:00');
+
+-- --------------------------------------------------------
 
 --
--- Table structure for table `user`
+-- Struktur dari tabel `user`
 --
 
-DROP TABLE IF EXISTS `user`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `user` (
-  `id_user` int(11) NOT NULL AUTO_INCREMENT,
+  `id_user` int NOT NULL,
   `nama_user` varchar(255) NOT NULL,
   `jenis_kelamin` enum('L','P') NOT NULL,
   `telp` varchar(255) NOT NULL,
@@ -200,28 +179,105 @@ CREATE TABLE `user` (
   `password` varchar(255) NOT NULL,
   `foto` varchar(255) NOT NULL,
   `akses_level` varchar(255) NOT NULL,
-  `alamat` varchar(255) NOT NULL,
-  PRIMARY KEY (`id_user`)
-) ENGINE=InnoDB AUTO_INCREMENT=52 DEFAULT CHARSET=utf8mb4;
-/*!40101 SET character_set_client = @saved_cs_client */;
+  `alamat` varchar(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `user`
+-- Dumping data untuk tabel `user`
 --
 
-LOCK TABLES `user` WRITE;
-/*!40000 ALTER TABLE `user` DISABLE KEYS */;
-INSERT INTO `user` VALUES (1,'Admin','L','085217965569','admin@admin.com','admin','d033e22ae348aeb5660fc2140aec35850c4da997','dml8pr7wcygccgsg88.jpg','admin',''),(50,'Admin 2','P','081234567890','admin2@cloud.com','admin2','$2y$10$p7ojWsFxlgdYA8s3rMXttO.RSBhlhMLxy98gTA60NlNgTdivyYYVG','12307.jpg','admin','Kantor Pusat'),(51,'Admin 2','P','081234567890','admin2@cloud.com','admin new','$2y$10$Qz5YVOxz.7Gyvbbi7cILzefOhjqXFj0Wxl4sce4rx2bpfxPp0pAhm','12307.jpg','admin','Kantor Pusat');
-/*!40000 ALTER TABLE `user` ENABLE KEYS */;
-UNLOCK TABLES;
-/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+INSERT INTO `user` (`id_user`, `nama_user`, `jenis_kelamin`, `telp`, `email`, `username`, `password`, `foto`, `akses_level`, `alamat`) VALUES
+(1, 'Admin', 'L', '085217965569', 'admin@admin.com', 'admin', 'd033e22ae348aeb5660fc2140aec35850c4da997', 'dml8pr7wcygccgsg88.jpg', 'admin', ''),
+(50, 'Admin 2', 'P', '081234567890', 'admin2@cloud.com', 'admin2', '$2y$10$p7ojWsFxlgdYA8s3rMXttO.RSBhlhMLxy98gTA60NlNgTdivyYYVG', '12307.jpg', 'admin', 'Kantor Pusat'),
+(51, 'Admin 2', 'P', '081234567890', 'admin2@cloud.com', 'admin new', '$2y$10$Qz5YVOxz.7Gyvbbi7cILzefOhjqXFj0Wxl4sce4rx2bpfxPp0pAhm', '12307.jpg', 'admin', 'Kantor Pusat');
 
-/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
-/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
-/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indeks untuk tabel `absensi`
+--
+ALTER TABLE `absensi`
+  ADD PRIMARY KEY (`id_absensi`);
+
+--
+-- Indeks untuk tabel `jabatan`
+--
+ALTER TABLE `jabatan`
+  ADD PRIMARY KEY (`id_jabatan`);
+
+--
+-- Indeks untuk tabel `karyawan`
+--
+ALTER TABLE `karyawan`
+  ADD PRIMARY KEY (`id_karyawan`);
+
+--
+-- Indeks untuk tabel `lokasi_kantor`
+--
+ALTER TABLE `lokasi_kantor`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indeks untuk tabel `setting`
+--
+ALTER TABLE `setting`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indeks untuk tabel `shift`
+--
+ALTER TABLE `shift`
+  ADD PRIMARY KEY (`id_shift`);
+
+--
+-- Indeks untuk tabel `user`
+--
+ALTER TABLE `user`
+  ADD PRIMARY KEY (`id_user`);
+
+--
+-- AUTO_INCREMENT untuk tabel yang dibuang
+--
+
+--
+-- AUTO_INCREMENT untuk tabel `absensi`
+--
+ALTER TABLE `absensi`
+  MODIFY `id_absensi` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
+
+--
+-- AUTO_INCREMENT untuk tabel `jabatan`
+--
+ALTER TABLE `jabatan`
+  MODIFY `id_jabatan` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT untuk tabel `karyawan`
+--
+ALTER TABLE `karyawan`
+  MODIFY `id_karyawan` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT untuk tabel `lokasi_kantor`
+--
+ALTER TABLE `lokasi_kantor`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT untuk tabel `shift`
+--
+ALTER TABLE `shift`
+  MODIFY `id_shift` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT untuk tabel `user`
+--
+ALTER TABLE `user`
+  MODIFY `id_user` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=52;
+COMMIT;
+
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
-/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
-
--- Dump completed on 2025-07-24 23:09:00

@@ -15,7 +15,7 @@ if ($_SESSION['akses_level'] !== 'admin') {
         background: #ffffff;
         padding: 20px;
         border-radius: 12px;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
         margin-top: 20px;
     }
 
@@ -43,7 +43,7 @@ if ($_SESSION['akses_level'] !== 'admin') {
 
     .xcrud .xcrud-list-container tr {
         border-radius: 8px;
-        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
     }
 
     .xcrud img {
@@ -69,6 +69,7 @@ if ($_SESSION['akses_level'] !== 'admin') {
     $xcrud->table('karyawan');
     $xcrud->change_type('foto', 'image', '', array('width' => 60, 'height' => 60));
     $xcrud->relation('id_shift', 'shift', 'id_shift', 'nama_shift');
+    $xcrud->relation('id_jabatan', 'jabatan', 'id_jabatan', 'nama_jabatan');
 
     // Custom label for columns
     $xcrud->label(array(
@@ -97,7 +98,7 @@ if ($_SESSION['akses_level'] !== 'admin') {
 
     // Replace "#" column with serial number (without "#" sign)
     $output = str_replace('<th>#</th>', '<th>No</th>', $output);
-    $output = preg_replace_callback('/<td>#<\/td>/', function($matches) {
+    $output = preg_replace_callback('/<td>#<\/td>/', function ($matches) {
         static $no = 1; // Start numbering from 1
         return '<td>' . $no++ . '</td>'; // Increment the number
     }, $output);

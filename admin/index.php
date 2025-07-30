@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once '../koneksi.php'; // Pastikan path ini sesuai
+require_once '../include/database.php'; // Pastikan path ini sesuai
 
 include '../include/header.php';
 ?>
@@ -61,18 +61,18 @@ include '../include/header.php';
 
 <!-- Script Jam -->
 <script>
-function updateClock() {
-    const now = new Date();
-    const formatted = now.getFullYear() + "-" +
-                      String(now.getMonth() + 1).padStart(2, '0') + "-" +
-                      String(now.getDate()).padStart(2, '0') + " " +
-                      String(now.getHours()).padStart(2, '0') + ":" +
-                      String(now.getMinutes()).padStart(2, '0') + ":" +
-                      String(now.getSeconds()).padStart(2, '0');
-    document.getElementById('clock').innerText = formatted;
-}
-setInterval(updateClock, 1000);
-updateClock();
+    function updateClock() {
+        const now = new Date();
+        const formatted = now.getFullYear() + "-" +
+            String(now.getMonth() + 1).padStart(2, '0') + "-" +
+            String(now.getDate()).padStart(2, '0') + " " +
+            String(now.getHours()).padStart(2, '0') + ":" +
+            String(now.getMinutes()).padStart(2, '0') + ":" +
+            String(now.getSeconds()).padStart(2, '0');
+        document.getElementById('clock').innerText = formatted;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
 </script>
 
 <!-- Menambahkan Script Face API JS -->
@@ -80,7 +80,7 @@ updateClock();
 
 <script>
     async function loadModels() {
-        await faceapi.nets.ssdMobilenetv1.loadFromUri('../models');  // Ganti dengan path models yang sesuai
+        await faceapi.nets.ssdMobilenetv1.loadFromUri('../models'); // Ganti dengan path models yang sesuai
         await faceapi.nets.faceLandmark68Net.loadFromUri('../models');
         await faceapi.nets.faceRecognitionNet.loadFromUri('../models');
 
@@ -88,7 +88,9 @@ updateClock();
     }
 
     async function startVideo() {
-        const stream = await navigator.mediaDevices.getUserMedia({ video: {} });
+        const stream = await navigator.mediaDevices.getUserMedia({
+            video: {}
+        });
         inputVideo.srcObject = stream;
         inputVideo.onloadeddata = () => {
             setInterval(detectFace, 100); // Deteksi wajah setiap 100ms
@@ -111,7 +113,9 @@ updateClock();
             headers: {
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify({ faceDescriptors: faceDescriptors })
+            body: JSON.stringify({
+                faceDescriptors: faceDescriptors
+            })
         });
 
         const result = await response.json();
