@@ -2,17 +2,6 @@
 require __DIR__ . '../../include/database.php';
 session_start();
 
-// Fungsi perhitungan jarak (dalam meter)
-function haversineDistance($lat1, $lon1, $lat2, $lon2) {
-    $earthRadius = 6371000; // meter
-    $dLat = deg2rad($lat2 - $lat1);
-    $dLon = deg2rad($lon2 - $lon1);
-    $a = sin($dLat/2) * sin($dLat/2) +
-         cos(deg2rad($lat1)) * cos(deg2rad($lat2)) *
-         sin($dLon/2) * sin($dLon/2);
-    $c = 2 * atan2(sqrt($a), sqrt(1-$a));
-    return $earthRadius * $c;
-}
 
 // Cek apakah semua parameter tersedia
 if (
@@ -29,20 +18,6 @@ if (
     $latitude = floatval($_GET['latitude']);
     $longitude = floatval($_GET['longitude']);
 
-    // Lokasi pusat absensi (lokasi kantor)
-    $centerLat = -6.200000;
-    $centerLon = 106.816666;
-    $maxDistance = 100; // meter
-
-    // Hitung jarak dari user ke lokasi kantor
-    $distance = haversineDistance($latitude, $longitude, $centerLat, $centerLon);
-
-    if ($distance > $maxDistance) {
-        $_SESSION['pesan'] = "❌ Gagal absensi! Anda berada di luar area yang diizinkan (" . round($distance) . " meter).";
-        header("Location: index.php");
-        exit();
-    }
-
     // Simpan data ke database
     $query = "INSERT INTO absensi (tipe_absensi, id_karyawan, tanggal_absensi, latitude, longitude) 
               VALUES ('$tipe_absensi', '$id_karyawan', '$tanggal_absensi', '$latitude', '$longitude')";
@@ -56,7 +31,6 @@ if (
         header('Location: index.php');
         exit();
     }
-
 } else {
     $_SESSION['pesan'] = "❌ Parameter tidak lengkap.";
     header('Location: index.php');

@@ -65,6 +65,28 @@
     </div>
 </nav>
 
+
+<!-- notif pesan success -->
+<?php if (!empty($_SESSION['pesan'])) { ?>
+    <div class="alert alert-success">
+        <i class="fa fa-check"></i>
+        <?php echo $_SESSION['pesan']; ?>
+        <?php $_SESSION['pesan'] = ''; ?>
+    </div>
+    <br>
+<?php } ?>
+<!-- end notif pesan success -->
+<!-- notif pesan ewrror -->
+<?php if (!empty($_SESSION['error'])) { ?>
+    <div class="alert alert-danger">
+        <i class="fa fa-check"></i>
+        <?php echo $_SESSION['error']; ?>
+        <?php $_SESSION['error'] = ''; ?>
+    </div>
+    <br>
+<?php } ?>
+<!-- end notif pesan ewrror -->
+
 <!-- Tambahkan CSS -->
 <style>
     .custom-navbar {
