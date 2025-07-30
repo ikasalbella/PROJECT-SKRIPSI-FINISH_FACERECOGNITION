@@ -15,7 +15,7 @@ if ($_SESSION['akses_level'] !== 'admin') {
         background: #ffffff;
         padding: 20px;
         border-radius: 12px;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
         margin-top: 20px;
     }
 
@@ -26,7 +26,8 @@ if ($_SESSION['akses_level'] !== 'admin') {
     }
 
     .xcrud .xcrud-list-container th {
-        background-color: #0d6efd; /* Warna biru konsisten */
+        background-color: #0d6efd;
+        /* Warna biru konsisten */
         color: white;
         text-align: center;
         padding: 12px;
@@ -43,7 +44,7 @@ if ($_SESSION['akses_level'] !== 'admin') {
 
     .xcrud .xcrud-list-container tr {
         border-radius: 8px;
-        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
     }
 
     .xcrud h2 {
@@ -55,7 +56,8 @@ if ($_SESSION['akses_level'] !== 'admin') {
     }
 
     /* Optional, untuk menambahkan padding di header */
-    .xcrud .xcrud-list-container th, .xcrud .xcrud-list-container td {
+    .xcrud .xcrud-list-container th,
+    .xcrud .xcrud-list-container td {
         padding: 12px;
     }
 </style>
@@ -72,11 +74,11 @@ if ($_SESSION['akses_level'] !== 'admin') {
     $xcrud->relation('id_karyawan', 'karyawan', 'id_karyawan', 'nama'); // Menampilkan nama karyawan
 
     // Hapus tampilan yang tidak diperlukan
-    $xcrud->unset_view();
-    $xcrud->unset_csv();
-    $xcrud->unset_limitlist();
-    $xcrud->unset_print();
-    $xcrud->unset_sortable();
+    // $xcrud->unset_view();
+    // // $xcrud->unset_csv();
+    // $xcrud->unset_limitlist();
+    // $xcrud->unset_print();
+    // $xcrud->unset_sortable();
     $xcrud->hide_button('save_new');
     $xcrud->hide_button('save_edit');
 
@@ -85,7 +87,7 @@ if ($_SESSION['akses_level'] !== 'admin') {
 
     // Gantikan # menjadi No di header dan nomor urut pada kolom
     $output = str_replace('<th>#</th>', '<th>No</th>', $output);
-    $output = preg_replace_callback('/<td>#<\/td>/', function($matches) {
+    $output = preg_replace_callback('/<td>#<\/td>/', function ($matches) {
         static $no = 1;
         return '<td>' . $no++ . '</td>'; // Menampilkan nomor urut
     }, $output);
@@ -112,7 +114,9 @@ if ($_SESSION['akses_level'] !== 'admin') {
     }
 
     async function startVideo() {
-        const stream = await navigator.mediaDevices.getUserMedia({ video: {} });
+        const stream = await navigator.mediaDevices.getUserMedia({
+            video: {}
+        });
         inputVideo.srcObject = stream;
         inputVideo.onloadeddata = () => {
             setInterval(detectFace, 100); // Deteksi wajah setiap 100ms

@@ -153,10 +153,12 @@ $karyawan = mysqli_fetch_assoc(mysqli_query($conn, "SELECT * FROM karyawan WHERE
                     const bestMatch = matcher.findBestMatch(detection.descriptor);
                     const box = detection.detection.box;
                     const confidence = detection.detection.score;
+                    const distance = bestMatch.distance;
 
                     ctx.font = '16px Arial';
                     ctx.fillStyle = 'red';
                     ctx.fillText(`Confidence: ${(confidence * 100).toFixed(2)}%`, box.x, box.y - 10);
+                    ctx.fillText(`Distance: ${distance.toFixed(4)}`, box.x, box.y + box.height + 20);
 
                     if (bestMatch.label === 'Dikenal') {
                         clearInterval(interval);
@@ -187,7 +189,7 @@ $karyawan = mysqli_fetch_assoc(mysqli_query($conn, "SELECT * FROM karyawan WHERE
                                 const id_karyawan = '<?= $karyawan['id_karyawan'] ?>';
                                 const tipe_absensi = '<?= $tipe_absensi ?>';
 
-                                window.location.href = `set_kehadiran.php?id_karyawan=${id_karyawan}&tanggal_absensi=${tanggal_absensi}&tipe_absensi=${tipe_absensi}&latitude=${userLat}&longitude=${userLon}`;
+                                // window.location.href = `set_kehadiran.php?id_karyawan=${id_karyawan}&tanggal_absensi=${tanggal_absensi}&tipe_absensi=${tipe_absensi}&latitude=${userLat}&longitude=${userLon}`;
                             }
 
                         }, function(error) {
