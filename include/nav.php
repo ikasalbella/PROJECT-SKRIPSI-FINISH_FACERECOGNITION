@@ -47,6 +47,11 @@
                             <img src="../assets/images/jabatan.png" alt="Jabatan" class="icon-navbar"> Data Jabatan
                         </a>
                     </li>
+                    <li class="nav-item">
+                        <a href="setting.php" class="nav-link<?php echo $page_name == 'setting.php' ? ' active text-white bg-primary rounded px-2' : ' text-white'; ?>">
+                            <i class="fa fa-gear"></i> Setting
+                        </a>
+                    </li>
                 <?php endif; ?>
             </ul>
 

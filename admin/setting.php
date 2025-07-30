@@ -1,7 +1,7 @@
 <?php
 
 $title = 'Setting';
-require __DIR__ . '/../../include/header.php';
+require __DIR__ . '/../include/header.php';
 
 // cek akses level
 if ($_SESSION['akses_level'] !== 'admin') {
@@ -18,7 +18,7 @@ if (!empty($_SESSION['pesan'])) { ?>
 		<i class="fa fa-check"></i> <?php echo $_SESSION['pesan']; ?>
 	</div>
 	<br>
-	<?php
+<?php
 	$_SESSION['pesan'] = '';
 }
 
@@ -28,7 +28,7 @@ if (!empty($_SESSION['error'])) { ?>
 		<i class="fa fa-check"></i> <?php echo $_SESSION['error']; ?>
 	</div>
 	<br>
-	<?php
+<?php
 	$_SESSION['error'] = '';
 }
 ?>
@@ -183,17 +183,17 @@ if (isset($_POST["submit"])) {
 						<label><b>Theme</b></label>
 						<select class="form-control" type="text" name="theme">
 							<option value="green" <?php if ($setting['theme'] == 'green') {
-								echo "selected";
-							} ?>>GREEN</option>
+														echo "selected";
+													} ?>>GREEN</option>
 							<option value="red" <?php if ($setting['theme'] == 'red') {
-								echo "selected";
-							} ?>>RED</option>
+													echo "selected";
+												} ?>>RED</option>
 							<option value="orange" <?php if ($setting['theme'] == 'orange') {
-								echo "selected";
-							} ?>>ORANGE</option>
+														echo "selected";
+													} ?>>ORANGE</option>
 							<option value="brown" <?php if ($setting['theme'] == 'brown') {
-								echo "selected";
-							} ?>>BROWN</option>
+														echo "selected";
+													} ?>>BROWN</option>
 						</select>
 					</div> -->
 
@@ -212,5 +212,5 @@ if (isset($_POST["submit"])) {
 
 </div>
 <?php
-require __DIR__ . '/../../include/footer.php';
+require __DIR__ . '/../include/footer.php';
 ?>
