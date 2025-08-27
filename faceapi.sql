@@ -34,7 +34,7 @@ CREATE TABLE `absensi` (
   `tipe_absensi` enum('Masuk','Pulang') NOT NULL,
   `latitude` double DEFAULT NULL,
   `longitude` double DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data untuk tabel `absensi`
@@ -59,7 +59,7 @@ CREATE TABLE `jabatan` (
   `id_jabatan` int NOT NULL,
   `nama_jabatan` varchar(100) NOT NULL,
   `deskripsi` text
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data untuk tabel `jabatan`
@@ -86,7 +86,7 @@ CREATE TABLE `karyawan` (
   `password` varchar(255) NOT NULL,
   `id_shift` int NOT NULL,
   `id_jabatan` int DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data untuk tabel `karyawan`
@@ -109,7 +109,7 @@ CREATE TABLE `lokasi_kantor` (
   `latitude` double DEFAULT NULL,
   `longitude` double DEFAULT NULL,
   `radius` int DEFAULT '100'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data untuk tabel `lokasi_kantor`
@@ -133,7 +133,7 @@ CREATE TABLE `setting` (
   `theme` varchar(255) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
   `periode` varchar(255) CHARACTER SET latin1 COLLATE latin1_swedish_ci DEFAULT NULL,
   `status` varchar(255) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL DEFAULT 'aktif'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data untuk tabel `setting`
@@ -153,7 +153,7 @@ CREATE TABLE `shift` (
   `nama_shift` varchar(255) NOT NULL,
   `mulai_shift` time NOT NULL,
   `selesai_shift` time NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data untuk tabel `shift`
@@ -180,7 +180,7 @@ CREATE TABLE `user` (
   `foto` varchar(255) NOT NULL,
   `akses_level` varchar(255) NOT NULL,
   `alamat` varchar(255) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data untuk tabel `user`
